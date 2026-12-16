@@ -3,3 +3,5 @@
   hosts: all
   roles:
     - role: diodonfrost.teleport_cli
+      vars:
+        teleport_version: "{{ lookup('ansible.builtin.env', 'teleport_version') | default('latest', true) }}"

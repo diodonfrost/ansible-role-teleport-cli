@@ -35,9 +35,6 @@ galaxy_info:
     - name: ArchLinux
       versions:
         - all
-    - name: Alpine
-      versions:
-        - all
     - name: Gentoo
       versions:
         - all

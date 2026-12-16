@@ -27,7 +27,6 @@ jobs:
           - ubuntu:24.04
           - opensuse:16.0
           - archlinux:latest
-          - alpine:latest
         teleport_version:
           - 13.3.2
 

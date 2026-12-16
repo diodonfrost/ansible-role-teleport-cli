@@ -98,8 +98,8 @@ molecule test
 # Test ansible role with ubuntu 20.04
 image=ansible-ubuntu:20.04 molecule test
 
-# Test ansible role with alpine latest
-image=ansible-alpine:latest molecule test
+# Test ansible role with archlinux latest
+image=ansible-archlinux:latest molecule test
 
 # Create ubuntu 22.04 instance
 molecule create
