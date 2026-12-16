@@ -29,3 +29,10 @@
     disable_gpg_check: true
     state: present
   when: ansible_facts['pkg_mgr'] == "dnf"
+
+- name: Fedora | install teleport cli
+  ansible.builtin.dnf5:
+    name: "{{ teleport_pkg_url }}"
+    disable_gpg_check: true
+    state: present
+  when: ansible_facts['pkg_mgr'] == "dnf5"
