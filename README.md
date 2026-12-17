@@ -7,10 +7,8 @@ This role provide a compliance for install teleport_cli on your target host.
 
 ## Requirements
 
-This role was developed using Ansible 2.5 Backwards compatibility is not guaranteed.
+This role requires ansible-core 2.19 or later.
 Use `ansible-galaxy install diodonfrost.teleport_cli` to install the role on your system.
-*   Ansible >= 2.8
-*   Python >= 2.7
 
 ## Role Variables
 
@@ -66,7 +64,7 @@ This role can also install a specific version of teleport_cli.
 - hosts: localhost
   become: true
   roles:
-    - role: ansible-role-teleport_cli
+    - role: diodonfrost.teleport_cli
       vars:
         teleport_version: 13.3.2
 ```
