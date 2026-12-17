@@ -4,9 +4,9 @@
 - name: Darwin | Get the latest published full release for the repository
   ansible.builtin.uri:
     url: https://api.github.com/repos/gravitational/teleport/releases/latest
-    return_content: yes
+    return_content: true
   register: teleport_index
-  check_mode: no
+  check_mode: false
   when: teleport_version == "latest"
 
 - name: Darwin | Filter the latest teleport version
@@ -26,13 +26,13 @@
   ignore_errors: true
   changed_when: false
   failed_when: false
-  check_mode: no
+  check_mode: false
 
 - name: Darwin | Download Teleport archive file
   ansible.builtin.unarchive:
     src: "{{ teleport_pkg_url }}"
     dest: "{{ teleport_tmp_directory }}"
-    remote_src: yes
+    remote_src: true
   when: teleport_version_to_install not in teleport_installed_version.stdout
 
 - name: Darwin | Install Teleport cli
@@ -40,7 +40,7 @@
     src: "{{ teleport_tmp_directory }}/teleport/{{ item }}"
     dest: "{{ teleport_bin_directory }}/{{ item }}"
     remote_src: true
-    mode: 0755
+    mode: '0755'
   when: teleport_version_to_install not in teleport_installed_version.stdout
   loop:
     - teleport

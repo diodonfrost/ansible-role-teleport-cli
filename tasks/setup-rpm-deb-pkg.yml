@@ -2,9 +2,9 @@
 - name: Linux | Get the latest published full release for the repository
   ansible.builtin.uri:
     url: https://api.github.com/repos/gravitational/teleport/releases/latest
-    return_content: yes
+    return_content: true
   register: teleport_index
-  check_mode: no
+  check_mode: false
   when: teleport_version == "latest"
 
 - name: Linux | Filter the latest teleport version

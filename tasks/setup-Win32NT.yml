@@ -4,11 +4,11 @@
 - name: Windows | Get the latest published full release for the repository
   ansible.windows.win_uri:
     url: https://api.github.com/repos/gravitational/teleport/releases/latest
-    return_content: yes
+    return_content: true
     headers:
       user-agent: Mozilla/5.0
   register: teleport_index
-  check_mode: no
+  check_mode: false
   when: teleport_version == "latest"
 
 - name: Windows | Filter the latest teleport version
