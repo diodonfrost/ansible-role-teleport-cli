@@ -30,3 +30,15 @@
           - tctl_result.rc == 0
           - tbot_result.rc == 0
         success_msg: "All tests passed"
+      when: lookup('env', 'teleport_version') == "latest"
+
+    - name: Linux | Verify commands outputs
+      ansible.builtin.assert:
+        that:
+          - teleport_result.rc == 0
+          - tsh_result.rc == 0
+          - tctl_result.rc == 0
+          - tbot_result.rc == 0
+          - lookup('env', 'teleport_version') in teleport_result.stdout
+        success_msg: "All tests passed"
+      when: lookup('env', 'teleport_version') != "latest"
