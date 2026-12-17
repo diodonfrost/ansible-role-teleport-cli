@@ -28,7 +28,10 @@ jobs:
           - opensuse:16.0
           - archlinux:latest
         teleport_version:
-          - 13.3.2
+          - 18.11.10
+        include:
+          - image: ubuntu:26.04
+            teleport_version: latest
 
     steps:
       - name: Checkout repository
