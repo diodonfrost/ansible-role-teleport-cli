@@ -1,4 +1,5 @@
 ---
-- hosts: localhost
+- name: Test teleport_cli role
+  hosts: localhost
   roles:
     - diodonfrost.teleport_cli
