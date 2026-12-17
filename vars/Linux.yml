@@ -2,12 +2,15 @@
 # Install teleport with the .deb or .rpm package when supported by the package manager
 _teleport_bin_install: "{{ not (teleport_bin_install | bool) and ansible_facts['pkg_mgr'] in ['apt', 'dnf', 'dnf5'] }}"
 
+_teleport_arch: "{{ {'x86_64': 'amd64', 'aarch64': 'arm64'}[ansible_facts['architecture']] }}"
+_teleport_rpm_arch: "{{ {'x86_64': 'x86_64', 'aarch64': 'arm64'}[ansible_facts['architecture']] }}"
+
 _teleport_pkg_url: '{%- if not (_teleport_bin_install | bool) -%}
-                        https://cdn.teleport.dev/teleport-v{{ teleport_version_to_install }}-linux-amd64-bin.tar.gz
+                        https://cdn.teleport.dev/teleport-v{{ teleport_version_to_install }}-linux-{{ _teleport_arch }}-bin.tar.gz
                      {%- elif ansible_facts["pkg_mgr"] == "apt" -%}
-                        https://cdn.teleport.dev/teleport_{{ teleport_version_to_install }}_amd64.deb
+                        https://cdn.teleport.dev/teleport_{{ teleport_version_to_install }}_{{ _teleport_arch }}.deb
                      {%- else -%}
-                        https://cdn.teleport.dev/teleport-{{ teleport_version_to_install }}-1.x86_64.rpm
+                        https://cdn.teleport.dev/teleport-{{ teleport_version_to_install }}-1.{{ _teleport_rpm_arch }}.rpm
                      {%- endif -%}'
 
 _teleport_bin_directory: /usr/local/bin
